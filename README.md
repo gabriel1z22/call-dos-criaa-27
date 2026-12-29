@@ -81,7 +81,16 @@ A pasta `server/` é independente e pronta para deploy (ex.: **Render Web Servic
 
 ## Assinatura de código (Authenticode)
 
-O projeto é open-source sob licença MIT, o que permite solicitar assinatura gratuita via **SignPath Free for Open Source** (ou **Certum Code Signing for Open Source**) e eliminar o aviso do SmartScreen do Windows após a aprovação do projeto e acúmulo de reputação.
+O projeto é open-source sob licença MIT, o que permite solicitar assinatura gratuita via **SignPath Foundation** ([signpath.org/apply](https://signpath.org/apply)) e eliminar o aviso do SmartScreen do Windows após a aprovação do projeto e acúmulo de reputação.
+
+Requisitos do SignPath Foundation para projetos OSS (conforme [termos](https://signpath.org/terms)): repositório público, licença OSI aprovada, sem malware nem código proprietário, projeto ativamente mantido, **versão já publicada** na forma em que será assinada (`Release` do GitHub com o instalador), funcionalidades documentadas na página de download e MFA ativo no GitHub e no SignPath.
+
+O workflow [`.github/workflows/release.yml`](./.github/workflows/release.yml) compila o instalador no GitHub Actions e envia o artifact ao SignPath quando aprovado. Após a aprovação, configure no repositório:
+
+- Secret: `SIGN_PATH_API_TOKEN`
+- Variables: `SIGN_PATH_ORGANIZATION_ID`, `SIGN_PATH_PROJECT_SLUG`, `SIGN_PATH_SIGNING_POLICY_SLUG`, `SIGN_PATH_ARTIFACT_CONFIGURATION_SLUG`
+
+Depois disso, dispare o workflow (ou faça push de uma tag `v*`) e baixe o instalador assinado em **Artifacts** (verifique com `Get-AuthenticodeSignature`).
 
 ## Licença
 
