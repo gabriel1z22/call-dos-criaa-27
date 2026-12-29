@@ -53,7 +53,7 @@ jobs:
       #   Variables: SIGN_PATH_ORGANIZATION_ID, SIGN_PATH_PROJECT_SLUG,
       #              SIGN_PATH_SIGNING_POLICY_SLUG, SIGN_PATH_ARTIFACT_CONFIGURATION_SLUG
       - name: Submit signing request to SignPath
-        if: ${{ env.SIGN_PATH_API_TOKEN != '' }}
+        if: ${{ env.SIGN_PATH_API_TOKEN != '' && vars.SIGN_PATH_ORGANIZATION_ID != '' && vars.SIGN_PATH_PROJECT_SLUG != '' && vars.SIGN_PATH_SIGNING_POLICY_SLUG != '' }}
         uses: signpath/github-action-submit-signing-request@v1
         with:
           api-token: ${{ env.SIGN_PATH_API_TOKEN }}
@@ -67,12 +67,12 @@ jobs:
           output-artifact-directory: release/signed
 
       - name: Verify Authenticode signature
-        if: ${{ env.SIGN_PATH_API_TOKEN != '' }}
+        if: ${{ env.SIGN_PATH_API_TOKEN != '' && vars.SIGN_PATH_ORGANIZATION_ID != '' && vars.SIGN_PATH_PROJECT_SLUG != '' && vars.SIGN_PATH_SIGNING_POLICY_SLUG != '' }}
         shell: pwsh
         run: Get-ChildItem 'release/signed' -Filter *.exe -Recurse | ForEach-Object { Get-AuthenticodeSignature $_.FullName | Select-Object Path,Status,SignerCertificate | Format-List }
 
       - name: Upload signed installer
-        if: ${{ env.SIGN_PATH_API_TOKEN != '' }}
+        if: ${{ env.SIGN_PATH_API_TOKEN != '' && vars.SIGN_PATH_ORGANIZATION_ID != '' && vars.SIGN_PATH_PROJECT_SLUG != '' && vars.SIGN_PATH_SIGNING_POLICY_SLUG != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: signed-installer
