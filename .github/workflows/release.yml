@@ -1,0 +1,79 @@
+name: Build and sign (SignPath)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  build-and-sign:
+    runs-on: windows-latest
+    env:
+      SIGN_PATH_API_TOKEN: ${{ secrets.SIGN_PATH_API_TOKEN }}
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build renderer
+        run: npm run build
+
+      - name: Read app version
+        id: version
+        shell: pwsh
+        run: |
+          $v = node -p "require('./package.json').version"
+          "version=$v" >> $env:GITHUB_OUTPUT
+
+      - name: Build Windows installer (unsigned)
+        run: npx electron-builder --win nsis --config.win.signAndEditExecutable=false
+
+      - name: Upload unsigned installer
+        id: upload-unsigned
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-installer
+          path: release/Call dos Cria-Setup-*-x64.exe
+
+      # Requer aprovação do projeto open-source no SignPath (signpath.org/apply)
+      # e configurar no repositório:
+      #   Secrets: SIGN_PATH_API_TOKEN
+      #   Variables: SIGN_PATH_ORGANIZATION_ID, SIGN_PATH_PROJECT_SLUG,
+      #              SIGN_PATH_SIGNING_POLICY_SLUG, SIGN_PATH_ARTIFACT_CONFIGURATION_SLUG
+      - name: Submit signing request to SignPath
+        if: ${{ env.SIGN_PATH_API_TOKEN != '' }}
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ env.SIGN_PATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGN_PATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGN_PATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGN_PATH_SIGNING_POLICY_SLUG }}
+          artifact-configuration-slug: ${{ vars.SIGN_PATH_ARTIFACT_CONFIGURATION_SLUG }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          github-artifact-id: ${{ steps.upload-unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: release/signed
+
+      - name: Verify Authenticode signature
+        if: ${{ env.SIGN_PATH_API_TOKEN != '' }}
+        shell: pwsh
+        run: Get-ChildItem 'release/signed' -Filter *.exe -Recurse | ForEach-Object { Get-AuthenticodeSignature $_.FullName | Select-Object Path,Status,SignerCertificate | Format-List }
+
+      - name: Upload signed installer
+        if: ${{ env.SIGN_PATH_API_TOKEN != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: signed-installer
+          path: release/signed/**/*.exe
