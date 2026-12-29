@@ -1,0 +1,74 @@
+name: Build and sign (Azure Artifact Signing)
+
+# Fallback quando o projeto ainda nao foi aprovado no SignPath Foundation.
+# Configure no repositorio:
+#   Secrets: AZURE_TENANT_ID, AZURE_CLIENT_ID, AZURE_CLIENT_SECRET
+#   Variables: AZURE_ENDPOINT, AZURE_CODE_SIGNING_ACCOUNT_NAME, AZURE_CERTIFICATE_PROFILE_NAME
+# Custo ~US$10/mes; assine com timestamp e cancele a assinatura depois se quiser.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-sign-azure:
+    runs-on: windows-latest
+    env:
+      AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+      AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+      AZURE_ENDPOINT: ${{ vars.AZURE_ENDPOINT }}
+      AZURE_CODE_SIGNING_ACCOUNT_NAME: ${{ vars.AZURE_CODE_SIGNING_ACCOUNT_NAME }}
+      AZURE_CERTIFICATE_PROFILE_NAME: ${{ vars.AZURE_CERTIFICATE_PROFILE_NAME }}
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build renderer
+        run: npm run build
+
+      - name: Build and sign Windows executables
+        shell: pwsh
+        run: |
+          foreach ($v in @('AZURE_TENANT_ID','AZURE_CLIENT_ID','AZURE_CLIENT_SECRET','AZURE_ENDPOINT','AZURE_CODE_SIGNING_ACCOUNT_NAME','AZURE_CERTIFICATE_PROFILE_NAME')) {
+            if (-not [Environment]::GetEnvironmentVariable($v)) { throw "Variavel ausente: $v" }
+          }
+          npx electron-builder --win portable nsis --publish never `
+            "--config.win.azureSignOptions.endpoint=$env:AZURE_ENDPOINT" `
+            "--config.win.azureSignOptions.codeSigningAccountName=$env:AZURE_CODE_SIGNING_ACCOUNT_NAME" `
+            "--config.win.azureSignOptions.certificateProfileName=$env:AZURE_CERTIFICATE_PROFILE_NAME"
+          if ($LASTEXITCODE -ne 0) { throw 'electron-builder falhou' }
+
+      - name: Verify Authenticode signatures and timestamp
+        shell: pwsh
+        run: |
+          $results = Get-ChildItem 'release' -Filter '*.exe' -File | ForEach-Object {
+            $s = Get-AuthenticodeSignature $_.FullName
+            [pscustomobject]@{
+              File      = $_.Name
+              Status    = $s.Status
+              Signer    = $s.SignerCertificate.Subject
+              Timestamp = $s.TimeStamperCertificate.Subject
+            }
+          }
+          $results | Format-Table -AutoSize
+          if (@($results | Where-Object { $_.Status -ne 'Valid' }).Count -gt 0) { throw 'Assinatura invalida' }
+          if (@($results | Where-Object { -not $_.Timestamp }).Count -gt 0) { throw 'Timestamp ausente' }
+
+      - name: Upload signed artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: call-dos-cria-azure-signed
+          path: |
+            release/Call dos Cria-Setup-*.exe
+            release/Call dos Cria-0.*.exe

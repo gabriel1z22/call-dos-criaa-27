@@ -20,6 +20,7 @@
     "dev:server": "node server/index.js",
     "build": "vite build",
     "build:win": "vite build && electron-builder --win portable nsis",
+    "build:win:azure": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-win-azure.ps1",
     "start": "electron .",
     "lint": "echo \"No lint configured\""
   },
