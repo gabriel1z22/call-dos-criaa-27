@@ -1,0 +1,14 @@
+{
+  "name": "call-dos-cria-signaling",
+  "version": "0.2.3",
+  "private": true,
+  "description": "Servidor de sinalização Socket.io do Call dos Cria",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "socket.io": "^4.8.1"
+  }
+}

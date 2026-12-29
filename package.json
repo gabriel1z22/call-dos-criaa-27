@@ -1,11 +1,19 @@
 {
   "name": "call-dos-cria",
-  "version": "0.1.0",
+  "version": "0.2.3",
   "private": true,
   "description": "Call dos Cria - aplicativo desktop leve para voz, vídeo e compartilhamento de tela em grupo",
   "main": "electron/main.js",
-  "author": "",
+  "author": "Gabriel Oliveira Possamai (gabriel1z22)",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gabriel1z22/call-dos-criaa-27.git"
+  },
+  "homepage": "https://github.com/gabriel1z22/call-dos-criaa-27#readme",
+  "bugs": {
+    "url": "https://github.com/gabriel1z22/call-dos-criaa-27/issues"
+  },
   "scripts": {
     "dev": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && electron .\"",
     "dev:web": "vite",
@@ -42,12 +50,28 @@
     "files": [
       "dist/**/*",
       "electron/**/*",
+      "build/**/*",
       "package.json"
     ],
     "extraMetadata": {
       "main": "electron/main.js"
     },
     "asar": true,
+    "extraFiles": [
+      {
+        "from": ".",
+        "to": "codigo-fonte",
+        "filter": [
+          "**/*",
+          "!node_modules/**",
+          "!release/**",
+          "!dist/**",
+          "!codigo-fonte/**",
+          "!*.exe",
+          "!*.log"
+        ]
+      }
+    ],
     "win": {
       "target": [
         {
@@ -67,6 +91,7 @@
       "icon": "build/icon.ico"
     },
     "nsis": {
+      "artifactName": "${productName}-Setup-${version}-${arch}.${ext}",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
