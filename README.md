@@ -79,6 +79,14 @@ O pacote NSIS inclui `resources/app.asar` e uma pasta `codigo-fonte/` com os fon
 
 A pasta `server/` é independente e pronta para deploy (ex.: **Render Web Service**, `npm start`, porta via `PORT`). O endpoint `/health` responde `{"ok":true,"service":"call-dos-cria-signaling",...}`.
 
+## Download
+
+- **Instalador Windows (v0.2.3):** [Call.dos.Cria-Setup-0.2.3-x64.exe](https://github.com/gabriel1z22/call-dos-criaa-27/releases/download/v0.2.3/Call.dos.Cria-Setup-0.2.3-x64.exe)
+- **Página de releases:** https://github.com/gabriel1z22/call-dos-criaa-27/releases
+- Instalação silenciosa: `Call dos Cria-Setup-0.2.3-x64.exe /S` (desinstalação pelo Painel de Controle ou `Appwiz.cpl`)
+
+This project uses the **SignPath Foundation** for free open-source code signing of Windows releases (application submitted; signed binaries will be published here after project approval and signature verification).
+
 ## Assinatura de código (Authenticode)
 
 O projeto é open-source sob licença MIT, o que permite solicitar assinatura gratuita via **SignPath Foundation** ([signpath.org/apply](https://signpath.org/apply)) e eliminar o aviso do SmartScreen do Windows após a aprovação do projeto e acúmulo de reputação.
