@@ -9,7 +9,7 @@ O `package.json` é JSON puro (não aceita comentários), então as configuraç�
    - Secret: `SIGN_PATH_API_TOKEN`
    - Variables: `SIGN_PATH_ORGANIZATION_ID`, `SIGN_PATH_PROJECT_SLUG`, `SIGN_PATH_SIGNING_POLICY_SLUG`, `SIGN_PATH_ARTIFACT_CONFIGURATION_SLUG`
 3. Disparar `.github/workflows/release.yml` (manual ou via tag `v*`). O workflow compila o NSIS e envia o artifact ao SignPath; o instalador assinado aparece em **Artifacts**.
-4. Validar localmente: `Get-AuthenticodeSignature 'Vion27-Setup-0.3.0-x64.exe' | Format-List`
+4. Validar localmente: `Get-AuthenticodeSignature 'Vion27-Setup-0.3.1-x64.exe' | Format-List`
 
 ## Plano B (fallback) — Azure Artifact Signing (~US$10/mês)
 
@@ -37,3 +37,4 @@ Passos na Azure: criar recurso **Artifact Signing** em Brazil South → **Certif
 > **Importante sobre timestamp:** o certificado do Azure Artifact Signing dura ~3 dias, então o timestamp RFC 3161 é o que mantém a assinatura válida após esse prazo e após cancelar a assinatura. O workflow e o script falham de propósito se qualquer `.exe` sair sem timestamp; valide com `Get-AuthenticodeSignature` (campo `TimeStamperCertificate`) ou `signtool verify /pa /v`.
 
 > **Importante sobre `signAndEditExecutable=false`:** esse flag é usado apenas para builds locais sem assinatura (evita erro de symlink do `winCodeSign` sem privilégio), mas ele **desabilita a assinatura do `.exe` principal**. Por isso ele não é usado no build assinado.
+

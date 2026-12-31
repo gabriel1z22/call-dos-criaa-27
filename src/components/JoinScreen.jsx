@@ -88,7 +88,7 @@ export default function JoinScreen({
             <Feature icon={<ShieldIcon />} title="Direto" desc="P2P WebRTC, baixa latência." />
             <Feature icon={<ScreenIcon />} title="Completo" desc="Voz, câmera e tela." />
           </div>
-          <p className="mt-10 text-xs text-text-muted">v0.3.0 • desktop para Windows</p>
+          <p className="mt-10 text-xs text-text-muted">v0.3.1 • desktop para Windows</p>
         </div>
 
         {/* Form */}
@@ -255,7 +255,7 @@ export default function JoinScreen({
 
           <div className="mt-7 pt-4 border-t border-white/[0.06] text-[11px] text-text-muted flex items-center justify-between gap-4">
             <span>Sem login • P2P criptografado pelo navegador • Código de sala</span>
-            <span className="text-text-muted/80 shrink-0">v0.3.0</span>
+            <span className="text-text-muted/80 shrink-0">v0.3.1</span>
           </div>
         </div>
       </div>
@@ -294,3 +294,4 @@ function ScreenIcon() {
 function ArrowIcon() {
   return (<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>);
 }
+

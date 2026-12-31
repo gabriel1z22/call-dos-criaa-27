@@ -39,7 +39,7 @@ function buildIceServers(turnConfig) {
   return servers;
 }
 
-const CONNECT_TIMEOUT_MS = 65000;
+const CONNECT_TIMEOUT_MS = 60000;
 
 function makeId() {
   return Math.random().toString(36).slice(2, 8);
@@ -608,40 +608,21 @@ export function useVoiceRoom() {
     }, 4000);
 
     try {
-      // 1) Mídia local (áudio por padrão)
-      const rawStream = await getLocalStream({ audio: true, video: false, audioDeviceId });
-      const rawAudioTrack = rawStream.getAudioTracks()[0] || null;
-      cleanupMicPipeline();
-      const processed = rawAudioTrack ? createProcessedMicTrack(rawAudioTrack) : { track: null, usedWebAudio: false };
-      const audioTrack = processed.track || rawAudioTrack;
-      if (audioTrack) audioTrack.enabled = true;
+      // "Acorda" o servidor em paralelo (Render free tier) sem bloquear o resto.
+      const healthBase = String(serverUrl || '').replace(/\/$/, '');
+      fetch(`${healthBase}/health`, { mode: 'cors', cache: 'no-store' }).catch(() => {});
 
-      const stream = new MediaStream(audioTrack ? [audioTrack] : []);
-      localStreamRef.current = stream;
-      setLocalStream(stream);
-      setAudioEnabled(true);
-      audioEnabledRef.current = true;
-      setVideoEnabled(false);
-      videoEnabledRef.current = false;
+      // 1) Mídia local + 2) Socket em paralelo para reduzir tempo de entrada.
+      // Começa a captura do microfone enquanto o socket conecta (economiza tempo).
+      const micPromise = getLocalStream({ audio: true, video: false, audioDeviceId });
 
-      // Monitor de fala local
-      if (localAnalyserCleanupRef.current) localAnalyserCleanupRef.current();
-      localAnalyserCleanupRef.current = attachSpeakingMonitor(stream, (speaking) => {
-        setLocalSpeaking(speaking);
-      }, {
-        getThreshold: () => 52 - (micSensitivityRef.current * 0.4), // 0-100 -> ~52..12
-        holdMs: 180,
-        onLevel: (avg) => setLocalMicLevel(Math.min(100, Math.round((avg / 60) * 100))),
-      });
-
-      // 2) Socket
       const socket = io(serverUrl, {
         transports: ['websocket', 'polling'],
-        timeout: 20000,
+        timeout: 15000,
         reconnection: true,
         reconnectionAttempts: 10,
-        reconnectionDelay: 3000,
-        reconnectionDelayMax: 5000,
+        reconnectionDelay: 1500,
+        reconnectionDelayMax: 4000,
         randomizationFactor: 0.2,
       });
       socketRef.current = socket;
@@ -740,7 +721,7 @@ export function useVoiceRoom() {
         }
       });
 
-      await new Promise((resolve, reject) => {
+      const socketConnectPromise = new Promise((resolve, reject) => {
         let settled = false;
         const timer = setTimeout(() => {
           if (settled) return;
@@ -769,6 +750,40 @@ export function useVoiceRoom() {
         socket.on('connect_error', onFatal);
 
         if (socket.connected) onConnect();
+      });
+
+      // Aguarda socket + microfone em paralelo (entrada mais rápida).
+      setStatusMessage('Conectando ao servidor...');
+      let rawStream;
+      try {
+        [, rawStream] = await Promise.all([socketConnectPromise, micPromise]);
+      } catch (e) {
+        // Evita vazar stream do microfone se a conexão falhar enquanto a captura ainda estava em andamento.
+        micPromise.then((s) => { try { stopStream(s); } catch {} }).catch(() => {});
+        throw e;
+      }
+      const rawAudioTrack = rawStream.getAudioTracks()[0] || null;
+      cleanupMicPipeline();
+      const processed = rawAudioTrack ? createProcessedMicTrack(rawAudioTrack) : { track: null, usedWebAudio: false };
+      const audioTrack = processed.track || rawAudioTrack;
+      if (audioTrack) audioTrack.enabled = true;
+
+      const stream = new MediaStream(audioTrack ? [audioTrack] : []);
+      localStreamRef.current = stream;
+      setLocalStream(stream);
+      setAudioEnabled(true);
+      audioEnabledRef.current = true;
+      setVideoEnabled(false);
+      videoEnabledRef.current = false;
+
+      // Monitor de fala local
+      if (localAnalyserCleanupRef.current) localAnalyserCleanupRef.current();
+      localAnalyserCleanupRef.current = attachSpeakingMonitor(stream, (speaking) => {
+        setLocalSpeaking(speaking);
+      }, {
+        getThreshold: () => 52 - (micSensitivityRef.current * 0.4), // 0-100 -> ~52..12
+        holdMs: 180,
+        onLevel: (avg) => setLocalMicLevel(Math.min(100, Math.round((avg / 60) * 100))),
       });
 
       clearWakeHint();
@@ -1066,3 +1081,5 @@ export function useVoiceRoom() {
     setError,
   };
 }
+
+
