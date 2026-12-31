@@ -1,17 +1,24 @@
-function Btn({ active = false, danger = false, onClick, title, children, disabled = false }) {
-  const base = 'w-11 h-11 rounded-xl flex items-center justify-center transition border';
+function Btn({ active = false, danger = false, onClick, title, children, disabled = false, primary = false }) {
+  const base = 'relative w-12 h-12 rounded-2xl flex items-center justify-center transition-all duration-200 border';
   const style = danger
-    ? (active ? 'bg-accent-red text-white border-accent-red' : 'bg-[#3a2a2c] text-red-200 border-red-500/30 hover:bg-accent-red hover:text-white')
-    : (active
-      ? 'bg-bg-hover text-white border-white/10 hover:bg-[#4a4d55]'
-      : 'bg-[#3a3c42] text-text-primary border-white/5 hover:bg-[#4a4d55]');
+    ? (active
+      ? 'bg-red-500/90 text-white border-red-400/40 shadow-[0_8px_24px_rgba(240,90,95,0.28)]'
+      : 'bg-red-500/10 text-red-200 border-red-400/20 hover:bg-red-500 hover:text-white')
+    : primary
+      ? (active
+        ? 'bg-accent text-[#062012] border-accent/60 shadow-glow'
+        : 'bg-white/[0.06] text-text-primary border-white/[0.08] hover:bg-white/[0.1]')
+      : (active
+        ? 'bg-white/[0.08] text-text-primary border-white/[0.1] hover:bg-white/[0.12]'
+        : 'bg-white/[0.04] text-text-secondary border-white/[0.07] hover:bg-white/[0.09] hover:text-text-primary');
   return (
     <button
       type="button"
       title={title}
+      aria-label={title}
       onClick={onClick}
       disabled={disabled}
-      className={`${base} ${style} disabled:opacity-50 disabled:cursor-not-allowed`}
+      className={`${base} ${style} disabled:opacity-45 disabled:cursor-not-allowed active:scale-[0.97]`}
     >
       {children}
     </button>
@@ -30,7 +37,7 @@ export default function ControlsBar({
   onLeave,
 }) {
   return (
-    <div className="flex items-center justify-center gap-2 sm:gap-3 p-3">
+    <div className="flex items-center justify-center gap-2 sm:gap-3 px-4 py-3.5">
       <Btn
         onClick={onToggleAudio}
         active={audioEnabled}
@@ -52,6 +59,7 @@ export default function ControlsBar({
       <Btn
         onClick={onToggleVideo}
         active={videoEnabled}
+        primary={videoEnabled}
         title={videoEnabled ? 'Desligar câmera' : 'Ligar câmera'}
       >
         {videoEnabled ? <CamIcon /> : <CamOffIcon />}
@@ -60,16 +68,24 @@ export default function ControlsBar({
       <Btn
         onClick={onToggleScreen}
         active={screenSharing}
+        primary={screenSharing}
         title={screenSharing ? 'Parar compartilhamento' : 'Compartilhar tela'}
       >
         <ScreenIcon />
       </Btn>
 
-      <div className="w-px h-8 bg-white/10 mx-1" />
+      <div className="w-px h-8 bg-white/10 mx-2" />
 
-      <Btn danger onClick={onLeave} title="Sair da sala">
+      <button
+        type="button"
+        onClick={onLeave}
+        title="Sair da sala"
+        aria-label="Sair da sala"
+        className="h-12 px-5 rounded-2xl flex items-center gap-2 bg-red-500/90 hover:bg-red-500 text-white font-semibold border border-red-400/30 shadow-[0_10px_24px_rgba(240,90,95,0.25)] transition-all active:scale-[0.97]"
+      >
         <LeaveIcon />
-      </Btn>
+        <span className="hidden sm:inline text-sm">Sair</span>
+      </button>
     </div>
   );
 }

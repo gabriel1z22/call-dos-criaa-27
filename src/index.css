@@ -1,9 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
   color-scheme: dark;
+  --accent: #2dd46f;
+  --accent-2: #7cf7b2;
+  --bg: #0f1211;
 }
 
 html, body, #root {
@@ -12,16 +17,33 @@ html, body, #root {
 
 body {
   margin: 0;
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  font-family: 'Manrope', Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
   background:
-    radial-gradient(1200px 500px at 10% -10%, rgba(35,165,90,0.18), transparent 60%),
-    radial-gradient(900px 400px at 90% 0%, rgba(88,101,242,0.10), transparent 60%),
-    #141816;
-  color: #f2f3f5;
+    radial-gradient(900px 420px at 12% -8%, rgba(45,212,111,0.22), transparent 62%),
+    radial-gradient(700px 360px at 88% 6%, rgba(79,209,197,0.10), transparent 60%),
+    radial-gradient(500px 260px at 50% 100%, rgba(45,212,111,0.08), transparent 70%),
+    linear-gradient(180deg, #0d1110 0%, #101514 45%, #0f1312 100%);
+  color: #f4f7f6;
+  overflow: hidden;
+}
+
+/* noise / grid overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(circle at 50% 30%, black 0%, transparent 78%);
+  opacity: 0.6;
 }
 
 ::selection {
-  background: rgba(35, 165, 90, 0.35);
+  background: rgba(45, 212, 111, 0.3);
+  color: #fff;
 }
 
 * {
@@ -34,23 +56,56 @@ body {
   height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #2b2d31;
+  background: #121716;
 }
 ::-webkit-scrollbar-thumb {
-  background: #4a4d55;
+  background: #3a4542;
   border-radius: 999px;
-  border: 2px solid #2b2d31;
+  border: 2px solid #121716;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #5a5e67;
+  background: #4a5854;
+}
+
+@layer components {
+  .glass-panel {
+    background: linear-gradient(180deg, rgba(26, 33, 31, 0.82), rgba(18, 24, 22, 0.88));
+    backdrop-filter: blur(18px) saturate(120%);
+    -webkit-backdrop-filter: blur(18px) saturate(120%);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+  .glass-soft {
+    background: rgba(20, 26, 24, 0.72);
+    backdrop-filter: blur(14px) saturate(120%);
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
+  }
+  .surface-card {
+    @apply bg-bg-secondary/80 border border-white/[0.07] rounded-2xl shadow-soft;
+    backdrop-filter: blur(8px);
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-accent hover:bg-accent-hover text-[#062012] font-bold transition-all duration-200;
+    box-shadow: 0 8px 24px rgba(45,212,111,0.28), inset 0 1px 0 rgba(255,255,255,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 30px rgba(45,212,111,0.34), inset 0 1px 0 rgba(255,255,255,0.35); }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.07] text-text-primary font-medium transition-all duration-200;
+  }
+  .field-input {
+    @apply w-full rounded-xl bg-bg-input/90 border border-white/[0.09] px-3.5 py-3 text-text-primary placeholder:text-text-muted outline-none transition-all duration-200;
+  }
+  .field-input:focus {
+    border-color: rgba(45,212,111,0.55);
+    box-shadow: 0 0 0 4px rgba(45,212,111,0.10);
+  }
 }
 
 .video-tile {
   background:
-    radial-gradient(500px 180px at 50% 0%, rgba(35,165,90,0.08), transparent 60%),
-    linear-gradient(180deg, #202522 0%, #161a18 100%);
+    radial-gradient(500px 200px at 50% 0%, rgba(45,212,111,0.10), transparent 60%),
+    linear-gradient(180deg, #1a211f 0%, #121716 100%);
 }
 
-.glass-panel {
-  background: linear-gradient(180deg, rgba(37, 42, 39, 0.97), rgba(25, 29, 27, 0.97));
-}
+.app-titlebar-drag { -webkit-app-region: drag; }
+.app-titlebar-no-drag { -webkit-app-region: no-drag; }

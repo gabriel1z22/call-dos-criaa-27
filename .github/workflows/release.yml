@@ -45,7 +45,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: unsigned-installer
-          path: release/Call dos Cria-Setup-*-x64.exe
+          path: release/Vion27-Setup-*-x64.exe
 
       # Requer aprovação do projeto open-source no SignPath (signpath.org/apply)
       # e configurar no repositório:

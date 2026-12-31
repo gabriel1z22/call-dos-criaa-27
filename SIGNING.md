@@ -1,4 +1,4 @@
-# Assinatura de código (Authenticode) — Call dos Cria
+# Assinatura de código (Authenticode) — Vion27
 
 O `package.json` é JSON puro (não aceita comentários), então as configurações de assinatura ficam prontas em arquivos dedicados, sem afetar os builds sem assinatura.
 
@@ -9,7 +9,7 @@ O `package.json` é JSON puro (não aceita comentários), então as configuraç�
    - Secret: `SIGN_PATH_API_TOKEN`
    - Variables: `SIGN_PATH_ORGANIZATION_ID`, `SIGN_PATH_PROJECT_SLUG`, `SIGN_PATH_SIGNING_POLICY_SLUG`, `SIGN_PATH_ARTIFACT_CONFIGURATION_SLUG`
 3. Disparar `.github/workflows/release.yml` (manual ou via tag `v*`). O workflow compila o NSIS e envia o artifact ao SignPath; o instalador assinado aparece em **Artifacts**.
-4. Validar localmente: `Get-AuthenticodeSignature 'Call dos Cria-Setup-0.2.3-x64.exe' | Format-List`
+4. Validar localmente: `Get-AuthenticodeSignature 'Vion27-Setup-0.3.0-x64.exe' | Format-List`
 
 ## Plano B (fallback) — Azure Artifact Signing (~US$10/mês)
 

@@ -1,8 +1,8 @@
-# Privacy Policy — Call dos Cria
+# Privacy Policy — Vion27
 
 Last updated: 2026-12-29
 
-**Call dos Cria** is a small-group voice, video and screen-sharing desktop application. It does not require an account and is designed to collect as little data as possible.
+**Vion27** is a small-group voice, video and screen-sharing desktop application. It does not require an account and is designed to collect as little data as possible.
 
 ## What the app stores on your computer
 

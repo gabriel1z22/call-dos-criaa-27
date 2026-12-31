@@ -91,9 +91,9 @@ export default function VideoTile({
   return (
     <div
       className={[
-        'video-tile relative overflow-hidden rounded-xl border bg-[#111214] min-h-[180px] flex items-center justify-center',
-        speaking ? 'border-accent-green shadow-[0_0_0_2px_rgba(35,165,90,0.7)]' : 'border-white/5',
-        large ? 'min-h-[320px]' : '',
+        'video-tile group relative overflow-hidden rounded-2xl border min-h-[190px] flex items-center justify-center transition-all duration-300',
+        speaking ? 'border-accent/70 shadow-[0_0_0_1px_rgba(45,212,111,0.6),0_0_40px_rgba(45,212,111,0.12)]' : 'border-white/[0.07] hover:border-white/[0.14]',
+        large ? 'min-h-[340px]' : '',
       ].join(' ')}
     >
       {hasVideo ? (
@@ -122,15 +122,16 @@ export default function VideoTile({
           onClick={onExpand}
           title="Expandir compartilhamento"
           aria-label="Expandir compartilhamento"
-          className="absolute right-2 top-2 p-2 rounded-md bg-black/60 hover:bg-black/85 text-white/90 hover:text-white transition"
+          className="absolute right-3 top-3 p-2 rounded-xl bg-black/45 hover:bg-black/70 border border-white/10 text-white/90 hover:text-white transition backdrop-blur-md"
         >
           <ExpandIcon />
         </button>
       )}
 
       {/* Nome/estado */}
-      <div className="absolute left-2 bottom-2 flex items-center gap-2 max-w-[calc(100%-1rem)]">
-        <div className="px-2 py-1 rounded-md bg-black/55 backdrop-blur text-xs text-white flex items-center gap-1.5 max-w-full">
+      <div className="absolute left-3 bottom-3 flex items-center gap-2 max-w-[calc(100%-1.5rem)]">
+        <div className="px-2.5 py-1.5 rounded-lg bg-black/45 backdrop-blur-md border border-white/[0.08] text-xs text-white flex items-center gap-1.5 max-w-full shadow-lg">
+          <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${audioEnabled ? (speaking ? 'bg-accent' : 'bg-white/30') : 'bg-red-400'}`} />
           <span className="truncate">{name}{isLocal ? ' (você)' : ''}</span>
           {!audioEnabled && (
             <span title="Microfone mutado" className="text-red-300 inline-flex">
@@ -182,3 +183,4 @@ function ExpandIcon() {
     </svg>
   );
 }
+

@@ -13,9 +13,9 @@ function createWindow() {
     height: 800,
     minWidth: 980,
     minHeight: 680,
-    backgroundColor: '#1a1f1c',
+    backgroundColor: '#0f1211',
     autoHideMenuBar: true,
-    title: 'Call dos Cria',
+    title: 'Vion27',
     icon: path.join(__dirname, '../build/icon.ico'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),

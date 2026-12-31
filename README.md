@@ -1,4 +1,4 @@
-# Call dos Cria
+# Vion27
 
 Aplicativo desktop leve para **Windows** (Electron) de voz, vídeo e compartilhamento de tela em grupo pequeno, com interface escura inspirada no Discord e identidade verde. Sem login: basta um apelido e um código de sala.
 
@@ -71,7 +71,7 @@ npx electron-builder --win portable nsis
 
 > Em ambientes sem privilégio para criar symlinks do `winCodeSign`, use:
 > `$env:CSC_IDENTITY_AUTO_DISCOVERY='false'; npx electron-builder --win portable nsis --config.win.signAndEditExecutable=false`
-> Instalação silenciosa do NSIS: `Call dos Cria-Setup-<versão>-x64.exe /S`
+> Instalação silenciosa do NSIS: `Vion27-Setup-<versão>-x64.exe /S`
 
 O pacote NSIS inclui `resources/app.asar` e uma pasta `codigo-fonte/` com os fontes do projeto.
 
@@ -81,10 +81,10 @@ A pasta `server/` é independente e pronta para deploy (ex.: **Render Web Servic
 
 ## Download
 
-- **Instalador Windows (v0.2.3):** [Call.dos.Cria-Setup-0.2.3-x64.exe](https://github.com/gabriel1z22/call-dos-criaa-27/releases/download/v0.2.3/Call.dos.Cria-Setup-0.2.3-x64.exe)
+- **Instalador Windows (v0.3.0):** [Vion27-Setup-0.3.0-x64.exe](https://github.com/gabriel1z22/call-dos-criaa-27/releases/download/v0.3.0/Vion27-Setup-0.3.0-x64.exe)
 - **Página de releases:** https://github.com/gabriel1z22/call-dos-criaa-27/releases
 - **Política de privacidade:** [PRIVACY.md](./PRIVACY.md)
-- Instalação silenciosa: `Call dos Cria-Setup-0.2.3-x64.exe /S` (desinstalação pelo Painel de Controle ou `Appwiz.cpl`)
+- Instalação silenciosa: `Vion27-Setup-0.3.0-x64.exe /S` (desinstalação pelo Painel de Controle ou `Appwiz.cpl`)
 
 This project uses the **SignPath Foundation** for free open-source code signing of Windows releases (application submitted; signed binaries will be published here after project approval and signature verification).
 

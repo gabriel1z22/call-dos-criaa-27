@@ -69,7 +69,7 @@ export default function DeviceSettings({
           max="100"
           value={speakerVolume}
           onChange={(e) => onChangeSpeakerVolume?.(Number(e.target.value))}
-          className="w-full accent-[#23a55a]"
+          className="w-full accent-[#2dd46f]"
         />
         <div className="mt-1 flex justify-between text-[11px] text-text-muted">
           <span>Mudo</span>
@@ -92,7 +92,7 @@ export default function DeviceSettings({
             max="100"
             value={micVolume}
             onChange={(e) => onChangeMicVolume?.(Number(e.target.value))}
-            className="w-full accent-[#23a55a]"
+            className="w-full accent-[#2dd46f]"
           />
           <div className="mt-1 flex justify-between text-[11px] text-text-muted">
             <span>0%</span>
@@ -126,7 +126,7 @@ export default function DeviceSettings({
             max="100"
             value={micSensitivity}
             onChange={(e) => onChangeMicSensitivity?.(Number(e.target.value))}
-            className="w-full accent-[#23a55a]"
+            className="w-full accent-[#2dd46f]"
           />
           <div className="mt-1 flex justify-between text-[11px] text-text-muted">
             <span>Menos sensível</span>
@@ -146,3 +146,4 @@ function SpeakerIcon() {
     </svg>
   );
 }
+

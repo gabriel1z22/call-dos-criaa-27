@@ -1,5 +1,5 @@
 /**
- * Servidor de sinalização simples para Call dos Cria.
+ * Servidor de sinalização simples para Vion27.
  * Responsável apenas por:
  * - criar/entrar em salas por código
  * - listar participantes
@@ -25,13 +25,13 @@ const server = http.createServer((req, res) => {
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': 'no-store',
     });
-    res.end(JSON.stringify({ ok: true, service: 'call-dos-cria-signaling', rooms: rooms.size, ts: Date.now() }));
+    res.end(JSON.stringify({ ok: true, service: 'vion27-signaling', rooms: rooms.size, ts: Date.now() }));
     return;
   }
 
   if (url === '/' || url === '/status') {
     res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
-    res.end('Call dos Cria signaling server online');
+    res.end('Vion27 signaling server online');
     return;
   }
 
@@ -156,5 +156,5 @@ io.on('connection', (socket) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`[call-dos-cria] signaling server listening on :${PORT}`);
+  console.log(`[vion27] signaling server listening on :${PORT}`);
 });

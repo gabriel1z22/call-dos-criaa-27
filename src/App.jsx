@@ -304,25 +304,34 @@ export default function App() {
   }
 
   return (
-    <div className="h-full flex flex-col bg-bg-primary text-text-primary">
+    <div className="h-full flex flex-col bg-bg-primary text-text-primary relative overflow-hidden">
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute -top-24 right-20 w-72 h-72 rounded-full bg-accent/10 blur-3xl" />
+        <div className="absolute bottom-0 left-10 w-64 h-64 rounded-full bg-cyan-400/5 blur-3xl" />
+      </div>
       {/* Top bar */}
-      <header className="h-16 border-b border-white/5 bg-bg-secondary/95 flex items-center justify-between px-4 gap-4">
+      <header className="h-[68px] border-b border-white/[0.06] bg-[#121716]/85 backdrop-blur-xl flex items-center justify-between px-5 gap-4 relative z-10">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-8 h-8 rounded-lg bg-accent flex items-center justify-center shrink-0">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="text-white">
-              <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3Z" fill="currentColor"/>
-              <path d="M7 11a1 1 0 1 0-2 0 7 7 0 0 0 6 6.93V20H8a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2h-3v-2.07A7 7 0 0 0 19 11a1 1 0 1 0-2 0 5 5 0 0 1-10 0Z" fill="currentColor"/>
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-accent to-emerald-600 flex items-center justify-center shrink-0 shadow-glow ring-1 ring-white/15">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="text-[#062012]">
+              <path d="M4 5.5 10.2 18.5h1.2L7.1 9.2 8.8 5.5H4Z" fill="currentColor" fillOpacity="0.9"/>
+              <path d="M13.8 5.5 10.5 12.7l1 2.2L16.8 5.5h-3Z" fill="currentColor"/>
+              <path d="M17.2 5.5 14.1 12l1.1 2.5L20 5.5h-2.8Z" fill="currentColor" fillOpacity="0.75"/>
             </svg>
           </div>
           <div className="min-w-0">
-            <div className="flex items-center gap-2 min-w-0">
-              <h1 className="font-semibold truncate">Call dos Cria</h1>
-              <span className="text-text-muted text-sm">/</span>
-              <span className="text-text-secondary text-sm truncate">{roomCode || '...'}</span>
-              <span className={`inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full ${status === 'connected' ? 'bg-green-500/15 text-green-300' : 'bg-yellow-500/15 text-yellow-200'}`}>
-                <span className={`w-1.5 h-1.5 rounded-full ${status === 'connected' ? 'bg-green-400' : 'bg-yellow-300 animate-pulse'}`} />
+            <div className="flex items-center gap-2.5 min-w-0">
+              <h1 className="font-extrabold tracking-tight truncate text-[15px]">Vion<span className="text-accent">27</span></h1>
+              <span className="text-white/10">/</span>
+              <button onClick={copyRoom} className="text-text-secondary text-sm truncate hover:text-text-primary transition inline-flex items-center gap-1.5 min-w-0" title="Copiar código da sala">
+                <span className="truncate">{roomCode || '...'}</span>
+                <span className="text-[11px] text-text-muted shrink-0">{copied ? 'copiado' : 'copiar'}</span>
+              </button>
+              <span className={`inline-flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-full border ${status === 'connected' ? 'bg-accent/10 text-green-300 border-accent/20' : 'bg-yellow-500/10 text-yellow-200 border-yellow-500/20'}`}>
+                <span className={`w-1.5 h-1.5 rounded-full ${status === 'connected' ? 'bg-accent shadow-[0_0_0_3px_rgba(45,212,111,0.15)]' : 'bg-yellow-300 animate-pulse'}`} />
                 {status === 'connected' ? 'Conectado' : (statusMessage || 'Conectando')}
               </span>
+              {usingTurn && status === 'connected' && <span className="hidden sm:inline-flex text-[11px] px-2 py-1 rounded-full bg-cyan-400/10 text-cyan-200 border border-cyan-400/20">TURN ativo</span>}
             </div>
           </div>
         </div>
@@ -331,7 +340,7 @@ export default function App() {
           {sharedTiles.length === 1 && (
             <button
               onClick={() => setExpandedShareId(sharedTiles[0].id)}
-              className="px-3 py-1.5 rounded-md bg-accent hover:bg-accent-hover text-white text-sm transition inline-flex items-center gap-1.5"
+              className="px-3.5 py-2 rounded-xl bg-accent hover:bg-accent-hover text-[#062012] text-sm font-semibold transition inline-flex items-center gap-2 shadow-glow"
               title="Expandir compartilhamento de tela"
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
@@ -341,15 +350,8 @@ export default function App() {
             </button>
           )}
           <button
-            onClick={copyRoom}
-            className="px-3 py-1.5 rounded-md bg-bg-tertiary hover:bg-bg-hover border border-white/5 text-sm text-text-secondary hover:text-text-primary transition"
-            title="Copiar código da sala"
-          >
-            {copied ? 'Copiado!' : 'Copiar código'}
-          </button>
-          <button
             onClick={() => { setShowSettings((v) => !v); refreshDevices(); }}
-            className={`px-3 py-1.5 rounded-md border border-white/5 text-sm transition ${showSettings ? 'bg-accent text-white' : 'bg-bg-tertiary hover:bg-bg-hover text-text-secondary hover:text-text-primary'}`}
+            className={`px-3.5 py-2 rounded-xl border text-sm font-medium transition ${showSettings ? 'bg-accent/15 text-accent border-accent/25' : 'bg-white/[0.04] hover:bg-white/[0.08] border-white/[0.08] text-text-secondary hover:text-text-primary'}`}
             title="Configurações de áudio"
           >
             Áudio
@@ -449,17 +451,18 @@ export default function App() {
                 ))}
               </div>
               {peers.length === 0 && (
-                <div className="mt-6 text-center text-text-muted text-sm">
-                  Você está sozinho na sala. Compartilhe o código <span className="text-text-secondary font-medium">{roomCode}</span> com os cria.
+                <div className="mt-6 text-center py-8 rounded-2xl border border-dashed border-white/[0.08] bg-white/[0.02]">
+                  <p className="text-text-secondary text-sm font-medium">Sala pronta.</p>
+                  <p className="text-text-muted text-sm mt-1">Compartilhe o código <button onClick={copyRoom} className="text-accent hover:underline font-semibold">{roomCode}</button> para convidar alguém.</p>
                 </div>
               )}
             </section>
 
             {/* Sidebar: participantes */}
-            <aside className="lg:col-span-1 bg-bg-secondary border border-white/5 rounded-xl p-3 min-h-[180px]">
-              <div className="flex items-center justify-between mb-3">
-                <h2 className="text-sm font-semibold text-text-secondary uppercase tracking-wide">Participantes</h2>
-                <span className="text-xs text-text-muted bg-bg-tertiary px-2 py-0.5 rounded-full">{peers.length + 1}</span>
+            <aside className="lg:col-span-1 surface-card p-4 min-h-[180px]">
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-[11px] font-semibold text-text-muted uppercase tracking-[0.16em]">Participantes</h2>
+                <span className="text-[11px] text-text-secondary bg-white/[0.06] border border-white/[0.06] px-2 py-0.5 rounded-full">{peers.length + 1}</span>
               </div>
               <ul className="space-y-2">
                 <li className="flex items-center gap-3 px-2 py-2 rounded-lg bg-bg-tertiary/60">

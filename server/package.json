@@ -1,8 +1,8 @@
 {
-  "name": "call-dos-cria-signaling",
-  "version": "0.2.3",
+  "name": "vion27-signaling",
+  "version": "0.3.0",
   "private": true,
-  "description": "Servidor de sinalização Socket.io do Call dos Cria",
+  "description": "Servidor de sinalização Socket.io do Vion27",
   "type": "commonjs",
   "main": "index.js",
   "scripts": {

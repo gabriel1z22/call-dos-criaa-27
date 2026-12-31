@@ -1,8 +1,8 @@
 {
-  "name": "call-dos-cria",
-  "version": "0.2.3",
+  "name": "vion27",
+  "version": "0.3.0",
   "private": true,
-  "description": "Call dos Cria - aplicativo desktop leve para voz, vídeo e compartilhamento de tela em grupo",
+  "description": "Vion27 - aplicativo desktop leve para voz, vídeo e compartilhamento de tela em grupo",
   "main": "electron/main.js",
   "author": "Gabriel Oliveira Possamai (gabriel1z22)",
   "license": "MIT",
@@ -42,8 +42,8 @@
     "wait-on": "^8.0.1"
   },
   "build": {
-    "appId": "com.calldoscria.app",
-    "productName": "Call dos Cria",
+    "appId": "com.vion27.app",
+    "productName": "Vion27",
     "directories": {
       "output": "release",
       "buildResources": "build"
